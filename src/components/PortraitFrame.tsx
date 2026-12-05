@@ -16,15 +16,15 @@ export function PortraitFrame({
   return (
     <figure className="relative w-full">
       <div
-        className={`relative w-full overflow-hidden border border-[#263F35]/20 bg-[#14243A] ${
-          variant === 'hero' ? 'aspect-[4/5] max-h-[540px]' : 'aspect-[4/5]'
+        className={`relative w-full overflow-hidden rounded-xl bg-[#0B1120] ${
+          variant === 'hero' ? 'aspect-[4/5] max-h-[520px]' : 'aspect-[4/5]'
         }`}
       >
         {hasError ? (
-          <div className="flex h-full w-full flex-col items-center justify-center p-8 text-center text-[#F7F5F0]">
-            <User className="h-10 w-10 text-[#B69A65] mb-4" strokeWidth={1.5} />
+          <div className="flex h-full w-full flex-col items-center justify-center p-8 text-center text-[#F8FAFC]">
+            <User className="h-10 w-10 text-[#38BDF8] mb-4" strokeWidth={1.5} />
             <p className="font-serif text-xl font-medium">{profileData.fullName}</p>
-            <p className="mt-2 text-xs text-[#F7F5F0]/75">{profileData.primaryDesignation}</p>
+            <p className="mt-2 text-xs text-[#F8FAFC]/75">{profileData.primaryDesignation}</p>
           </div>
         ) : (
           <img
@@ -38,9 +38,9 @@ export function PortraitFrame({
         )}
       </div>
 
-      <figcaption className="mt-3 flex items-center justify-between text-xs text-[#68717C]">
+      <figcaption className="mt-3 flex items-center justify-between gap-4 px-1 pb-1 text-xs text-[#526071]">
         <span>{caption}</span>
-        <span className="font-mono text-[11px] text-[#68717C]/80">
+        <span className="font-mono text-[11px] text-[#1D4ED8] shrink-0">
           {profileData.primaryInstitution.split('(')[0].trim()}
         </span>
       </figcaption>

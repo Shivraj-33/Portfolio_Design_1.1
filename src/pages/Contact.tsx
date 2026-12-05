@@ -11,7 +11,7 @@ export function Contact() {
         meta="Pune, Maharashtra · Academic Office"
       />
 
-      <section className="bg-[#F7F5F0] py-16 sm:py-20">
+      <section className="bg-[#F4F6FA] py-16 sm:py-20">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
           <ContactSection />
         </div>

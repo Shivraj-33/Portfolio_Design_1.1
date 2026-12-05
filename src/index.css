@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #F7F5F0;
-  --color-ivory-dark: #EDE9E0;
-  --color-forest: #263F35;
-  --color-forest-deep: #1B2E26;
-  --color-navy: #14243A;
-  --color-gold: #B69A65;
-  --color-charcoal: #25282D;
-  --color-slate: #68717C;
+  --color-mineral: #F4F6FA;
+  --color-stone-cool: #E6EBF3;
+  --color-cobalt: #1D4ED8;
+  --color-cobalt-deep: #1E3A8A;
+  --color-midnight: #0B1120;
+  --color-azure: #0284C7;
+  --color-ink: #1E293B;
+  --color-muted: #526071;
 
-  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
@@ -19,12 +19,13 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #F7F5F0;
-    color: #25282D;
+    background-color: #F4F6FA;
+    color: #1E293B;
   }
 
   h1, h2, h3, .font-editorial {
     font-family: var(--font-serif);
+    font-variation-settings: "opsz" 72;
     text-wrap: balance;
   }
 
@@ -48,33 +49,34 @@
 
 .editorial-dropcap::first-letter {
   font-family: var(--font-serif);
-  font-size: 3.15rem;
+  font-size: 3.3rem;
   font-weight: 600;
-  line-height: 0.85;
+  line-height: 0.84;
   float: left;
-  margin-right: 0.65rem;
-  margin-top: 0.2rem;
-  color: #263F35;
+  margin-right: 0.7rem;
+  margin-top: 0.18rem;
+  color: #1D4ED8;
 }
 
-@media print {
-  body.printing-cv * {
-    visibility: hidden;
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
   }
-  body.printing-cv #cv-print-sheet,
-  body.printing-cv #cv-print-sheet * {
-    visibility: visible;
-  }
-  body.printing-cv #cv-print-sheet {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    padding: 0;
-    margin: 0;
-    border: none;
-    box-shadow: none;
+  100% {
+    transform: translateX(-50%);
   }
 }
 
+.animate-editorial-marquee {
+  animation: marquee-scroll 38s linear infinite;
+}
 
+.group:hover .animate-editorial-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-editorial-marquee {
+    animation: none;
+  }
+}

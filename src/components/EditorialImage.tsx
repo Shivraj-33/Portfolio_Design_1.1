@@ -21,18 +21,18 @@ export function EditorialImage({
   if (hasError) {
     return (
       <div
-        className={`${aspectClass} ${className} relative flex flex-col items-center justify-center bg-[#EDE9E0] border border-[#263F35]/15 p-6 text-center`}
+        className={`${aspectClass} ${className} relative flex flex-col items-center justify-center rounded-xl bg-[#E6EBF3] border border-[#0B1120]/10 p-6 text-center`}
         role="img"
         aria-label={alt}
       >
-        <BookOpen className="h-7 w-7 text-[#263F35]/60 mb-3" strokeWidth={1.5} />
-        <p className="font-serif text-sm text-[#263F35] max-w-xs">{alt}</p>
+        <BookOpen className="h-7 w-7 text-[#1D4ED8]/60 mb-3" strokeWidth={1.5} />
+        <p className="font-serif text-sm text-[#1D4ED8] max-w-xs">{alt}</p>
       </div>
     );
   }
 
   return (
-    <div className={`${aspectClass} overflow-hidden bg-[#EDE9E0] ${className}`}>
+    <div className={`${aspectClass} overflow-hidden rounded-xl bg-[#E6EBF3] ${className}`}>
       <img
         src={src}
         alt={alt}

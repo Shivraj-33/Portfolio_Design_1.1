@@ -88,29 +88,29 @@ export function ContactSection() {
     <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
       {/* Left Institutional Coordinates */}
       <div className="lg:col-span-5 space-y-6">
-        <div className="border border-[#263F35]/12 bg-white p-6 sm:p-8">
-          <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#263F35]">
+        <div className="rounded-2xl border border-[#0B1120]/10 bg-white p-6 sm:p-8">
+          <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#1D4ED8]">
             Institutional Coordinates
           </p>
-          <h3 className="mt-2 font-serif text-2xl font-semibold text-[#14243A]">
+          <h3 className="mt-2 font-serif text-2xl font-semibold text-[#0B1120]">
             Academic &amp; Administrative Office
           </h3>
 
           <dl className="mt-6 space-y-5 text-sm">
             <div>
-              <dt className="text-xs uppercase tracking-wider text-[#68717C]">
+              <dt className="text-xs uppercase tracking-wider text-[#526071]">
                 Primary Affiliation
               </dt>
-              <dd className="mt-1 leading-relaxed text-[#25282D]">
+              <dd className="mt-1 leading-relaxed text-[#1E293B]">
                 {profileData.contact.institutionalAddress}
               </dd>
             </div>
 
-            <div className="border-t border-[#263F35]/10 pt-4">
-              <dt className="text-xs uppercase tracking-wider text-[#68717C]">
+            <div className="border-t border-[#0B1120]/10 pt-4">
+              <dt className="text-xs uppercase tracking-wider text-[#526071]">
                 {profileData.contact.officialEmail.label}
               </dt>
-              <dd className="mt-1 font-mono text-xs text-[#263F35]">
+              <dd className="mt-1 font-mono text-xs text-[#1D4ED8]">
                 <a
                   href={profileData.contact.officialEmail.href}
                   className="hover:underline"
@@ -120,22 +120,22 @@ export function ContactSection() {
               </dd>
             </div>
 
-            <div className="border-t border-[#263F35]/10 pt-4">
-              <dt className="text-xs uppercase tracking-wider text-[#68717C]">
+            <div className="border-t border-[#0B1120]/10 pt-4">
+              <dt className="text-xs uppercase tracking-wider text-[#526071]">
                 {profileData.contact.officePhone.label}
               </dt>
-              <dd className="mt-1 font-mono text-xs text-[#25282D]">
+              <dd className="mt-1 font-mono text-xs text-[#1E293B]">
                 <a href={profileData.contact.officePhone.href} className="hover:underline">
                   {profileData.contact.officePhone.value}
                 </a>
               </dd>
             </div>
 
-            <div className="border-t border-[#263F35]/10 pt-4">
-              <dt className="text-xs uppercase tracking-wider text-[#68717C]">
+            <div className="border-t border-[#0B1120]/10 pt-4">
+              <dt className="text-xs uppercase tracking-wider text-[#526071]">
                 Academic &amp; Professional Profiles
               </dt>
-              <dd className="mt-2 space-y-1.5 text-xs text-[#263F35]">
+              <dd className="mt-2 space-y-1.5 text-xs text-[#1D4ED8]">
                 <p>
                   <a
                     href={profileData.contact.linkedIn.href}
@@ -166,14 +166,14 @@ export function ContactSection() {
 
       {/* Right Functional Inquiry Form */}
       <div className="lg:col-span-7">
-        <div className="border border-[#263F35]/12 bg-white p-6 sm:p-9">
-          <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#263F35]">
+        <div className="rounded-2xl border border-[#0B1120]/10 bg-white p-6 sm:p-9">
+          <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#1D4ED8]">
             Direct Correspondence
           </p>
-          <h3 className="mt-2 font-serif text-2xl font-semibold text-[#14243A]">
+          <h3 className="mt-2 font-serif text-2xl font-semibold text-[#0B1120]">
             Send an Academic or Institutional Inquiry
           </h3>
-          <p className="mt-2 text-sm text-[#68717C]">
+          <p className="mt-2 text-sm text-[#526071]">
             For Ph.D. guidance inquiries, conference keynote invitations, NAAC academic consulting,
             or publishing correspondence.
           </p>
@@ -181,20 +181,20 @@ export function ContactSection() {
           {status === 'success' && receipt ? (
             <div
               role="status"
-              className="mt-6 border border-[#263F35]/30 bg-[#FBF9F5] p-6"
+              className="mt-6 rounded-xl border border-[#1D4ED8]/25 bg-[#F4F6FA] p-6"
             >
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#263F35]" />
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#1D4ED8]" />
                 <div>
-                  <h4 className="font-serif text-lg font-semibold text-[#14243A]">
+                  <h4 className="font-serif text-lg font-semibold text-[#0B1120]">
                     Inquiry Recorded Successfully
                   </h4>
-                  <p className="mt-1.5 text-sm text-[#25282D]/85">
+                  <p className="mt-1.5 text-sm text-[#1E293B]/85">
                     Thank you, {receipt.fullName}. Your correspondence regarding{' '}
                     <span className="font-medium">&ldquo;{receipt.subject}&rdquo;</span> has been
                     logged by the server.
                   </p>
-                  <p className="mt-3 font-mono text-xs text-[#263F35] tabular-nums">
+                  <p className="mt-3 font-mono text-xs text-[#1D4ED8] tabular-nums">
                     Reference ID: {receipt.referenceId}
                   </p>
                   <button
@@ -203,7 +203,7 @@ export function ContactSection() {
                       setReceipt(null);
                       setStatus('idle');
                     }}
-                    className="mt-5 border border-[#263F35] px-4 py-2 text-xs font-medium text-[#263F35] hover:bg-[#263F35] hover:text-[#F7F5F0] transition-colors cursor-pointer"
+                    className="mt-5 rounded-lg border border-[#1D4ED8] px-4 py-2 text-xs font-medium text-[#1D4ED8] hover:bg-[#1D4ED8] hover:text-[#F8FAFC] transition-colors cursor-pointer"
                   >
                     Send Another Message
                   </button>
@@ -215,7 +215,7 @@ export function ContactSection() {
               {status === 'error' && errorMessage && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2.5 border border-[#9A3412]/30 bg-[#9A3412]/5 p-3.5 text-sm text-[#9A3412]"
+                  className="flex items-start gap-2.5 rounded-lg border border-[#B91C1C]/30 bg-[#B91C1C]/5 p-3.5 text-sm text-[#B91C1C]"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{errorMessage}</span>
@@ -226,7 +226,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-fullName"
-                    className="block text-xs font-medium uppercase tracking-wider text-[#25282D]"
+                    className="block text-xs font-medium uppercase tracking-wider text-[#1E293B]"
                   >
                     Full Name
                   </label>
@@ -243,18 +243,18 @@ export function ContactSection() {
                       }
                     }}
                     aria-invalid={Boolean(fieldErrors.fullName)}
-                    className="mt-2 w-full border border-[#263F35]/20 bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#25282D] focus:border-[#263F35] focus:bg-white focus:outline-none"
+                    className="mt-2 w-full rounded-lg border border-[#0B1120]/15 bg-[#F4F6FA]/70 px-3.5 py-2.5 text-sm text-[#1E293B] focus:border-[#1D4ED8] focus:bg-white focus:outline-none transition-colors"
                     placeholder="Dr. / Prof. / Ms. / Mr."
                   />
                   {fieldErrors.fullName && (
-                    <p className="mt-1.5 text-xs text-[#9A3412]">{fieldErrors.fullName}</p>
+                    <p className="mt-1.5 text-xs text-[#B91C1C]">{fieldErrors.fullName}</p>
                   )}
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-xs font-medium uppercase tracking-wider text-[#25282D]"
+                    className="block text-xs font-medium uppercase tracking-wider text-[#1E293B]"
                   >
                     Email Address
                   </label>
@@ -271,11 +271,11 @@ export function ContactSection() {
                       }
                     }}
                     aria-invalid={Boolean(fieldErrors.email)}
-                    className="mt-2 w-full border border-[#263F35]/20 bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#25282D] focus:border-[#263F35] focus:bg-white focus:outline-none"
+                    className="mt-2 w-full rounded-lg border border-[#0B1120]/15 bg-[#F4F6FA]/70 px-3.5 py-2.5 text-sm text-[#1E293B] focus:border-[#1D4ED8] focus:bg-white focus:outline-none transition-colors"
                     placeholder="name@institution.edu"
                   />
                   {fieldErrors.email && (
-                    <p className="mt-1.5 text-xs text-[#9A3412]">{fieldErrors.email}</p>
+                    <p className="mt-1.5 text-xs text-[#B91C1C]">{fieldErrors.email}</p>
                   )}
                 </div>
               </div>
@@ -283,7 +283,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="block text-xs font-medium uppercase tracking-wider text-[#25282D]"
+                  className="block text-xs font-medium uppercase tracking-wider text-[#1E293B]"
                 >
                   Subject
                 </label>
@@ -300,18 +300,18 @@ export function ContactSection() {
                     }
                   }}
                   aria-invalid={Boolean(fieldErrors.subject)}
-                  className="mt-2 w-full border border-[#263F35]/20 bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#25282D] focus:border-[#263F35] focus:bg-white focus:outline-none"
+                  className="mt-2 w-full rounded-lg border border-[#0B1120]/15 bg-[#F4F6FA]/70 px-3.5 py-2.5 text-sm text-[#1E293B] focus:border-[#1D4ED8] focus:bg-white focus:outline-none transition-colors"
                   placeholder="Research Collaboration / Keynote Invitation / Ph.D. Inquiry"
                 />
                 {fieldErrors.subject && (
-                  <p className="mt-1.5 text-xs text-[#9A3412]">{fieldErrors.subject}</p>
+                  <p className="mt-1.5 text-xs text-[#B91C1C]">{fieldErrors.subject}</p>
                 )}
               </div>
 
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-xs font-medium uppercase tracking-wider text-[#25282D]"
+                  className="block text-xs font-medium uppercase tracking-wider text-[#1E293B]"
                 >
                   Message
                 </label>
@@ -328,11 +328,11 @@ export function ContactSection() {
                     }
                   }}
                   aria-invalid={Boolean(fieldErrors.message)}
-                  className="mt-2 w-full border border-[#263F35]/20 bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#25282D] focus:border-[#263F35] focus:bg-white focus:outline-none"
+                  className="mt-2 w-full rounded-lg border border-[#0B1120]/15 bg-[#F4F6FA]/70 px-3.5 py-2.5 text-sm text-[#1E293B] focus:border-[#1D4ED8] focus:bg-white focus:outline-none transition-colors"
                   placeholder="Share details regarding your academic, administrative, or research inquiry..."
                 />
                 {fieldErrors.message && (
-                  <p className="mt-1.5 text-xs text-[#9A3412]">{fieldErrors.message}</p>
+                  <p className="mt-1.5 text-xs text-[#B91C1C]">{fieldErrors.message}</p>
                 )}
               </div>
 
@@ -340,7 +340,7 @@ export function ContactSection() {
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="inline-flex items-center gap-2 bg-[#263F35] px-6 py-3 text-sm font-medium text-[#F7F5F0] hover:bg-[#14243A] disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#1D4ED8] px-6 py-3 text-sm font-medium text-[#F8FAFC] hover:bg-[#0B1120] disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   <span>{status === 'submitting' ? 'Submitting Inquiry...' : 'Submit Inquiry'}</span>

@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, FileText, Menu, X, ChevronRight } from 'lucide-react';
 import { profileData } from '../data/profile';
 import { useCvModal } from './CvPreviewModal';
+import { ScrollProgressBar } from './MotionPrimitives';
 
 const primaryNavLinks = [
   { to: '/', label: 'Home' },
@@ -94,22 +96,22 @@ export function SiteHeader() {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 border-b transition-colors duration-200 ${
+        className={`sticky top-0 z-40 border-b transition-all duration-200 ${
           scrolled
-            ? 'border-[#263F35]/15 bg-[#F7F5F0]/95 backdrop-blur-sm'
-            : 'border-[#263F35]/10 bg-[#F7F5F0]'
+            ? 'border-[#0B1120]/12 bg-[#F4F6FA]/90 shadow-[0_8px_24px_-18px_rgba(11,17,32,0.28)] backdrop-blur-md'
+            : 'border-[#0B1120]/8 bg-[#F4F6FA]/95 backdrop-blur-xs'
         }`}
       >
         <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-8 px-5 sm:px-8 lg:px-12">
           {/* Zone 1: Brand Wordmark */}
           <Link
             to="/"
-            className="group flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263F35]"
+            className="group flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] rounded-md"
           >
-            <span className="flex h-8 w-8 items-center justify-center border border-[#263F35]/30 bg-[#263F35] font-serif text-xs font-semibold tracking-wider text-[#F7F5F0] transition-colors group-hover:bg-[#14243A]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1D4ED8] font-serif text-xs font-semibold tracking-wider text-[#F8FAFC] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:bg-[#0B1120]">
               {profileData.monogram}
             </span>
-            <span className="font-serif text-base sm:text-lg font-semibold tracking-tight text-[#14243A]">
+            <span className="font-serif text-base sm:text-lg font-semibold tracking-tight text-[#0B1120]">
               {profileData.shortName}
             </span>
           </Link>
@@ -117,7 +119,7 @@ export function SiteHeader() {
           {/* Zone 2: Primary Navigation (Desktop) */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#25282D]"
+            className="hidden lg:flex items-center gap-7 text-sm font-medium"
           >
             {primaryNavLinks.map((item) => {
               const active = location.pathname === item.to;
@@ -125,17 +127,19 @@ export function SiteHeader() {
                 <Link
                   key={item.to}
                   to={item.to}
-                  className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263F35] ${
-                    active ? 'text-[#263F35] font-semibold' : 'text-[#68717C] hover:text-[#14243A]'
+                  className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                    active ? 'text-[#0B1120] font-semibold' : 'text-[#526071] hover:text-[#0B1120]'
                   }`}
                 >
                   {item.label}
-                  <span
-                    aria-hidden="true"
-                    className={`absolute bottom-0 left-0 h-[1.5px] bg-[#B69A65] transition-all duration-200 ${
-                      active ? 'w-full' : 'w-0'
-                    }`}
-                  />
+                  {active && (
+                    <motion.span
+                      layoutId="header-active-indicator"
+                      aria-hidden="true"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-[#1D4ED8]"
+                    />
+                  )}
                 </Link>
               );
             })}
@@ -145,20 +149,22 @@ export function SiteHeader() {
               onClick={() => setDrawerOpen(true)}
               aria-expanded={drawerOpen}
               aria-controls="academic-directory-drawer"
-              className={`relative inline-flex items-center gap-1.5 py-1 whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263F35] ${
+              className={`relative inline-flex items-center gap-1.5 py-1 whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
                 isDrawerRouteActive
-                  ? 'text-[#263F35] font-semibold'
-                  : 'text-[#68717C] hover:text-[#14243A]'
+                  ? 'text-[#0B1120] font-semibold'
+                  : 'text-[#526071] hover:text-[#0B1120]'
               }`}
             >
               <span>More</span>
               <Menu className="h-3.5 w-3.5" aria-hidden="true" />
-              <span
-                aria-hidden="true"
-                className={`absolute bottom-0 left-0 h-[1.5px] bg-[#B69A65] transition-all duration-200 ${
-                  isDrawerRouteActive ? 'w-full' : 'w-0'
-                }`}
-              />
+              {isDrawerRouteActive && (
+                <motion.span
+                  layoutId="header-active-indicator"
+                  aria-hidden="true"
+                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                  className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-[#1D4ED8]"
+                />
+              )}
             </button>
           </nav>
 
@@ -166,10 +172,13 @@ export function SiteHeader() {
           <div className="flex items-center gap-3 shrink-0">
             <Link
               to="/contact"
-              className="hidden lg:inline-flex items-center gap-2 bg-[#263F35] px-4 py-2 text-xs font-medium tracking-wide text-[#F7F5F0] transition-colors duration-150 hover:bg-[#14243A] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A65]"
+              className="group hidden lg:inline-flex items-center gap-2 rounded-lg bg-[#1D4ED8] px-4 py-2 text-xs font-medium tracking-wide text-[#F8FAFC] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#0B1120] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0EA5E9]"
             >
               <span>Contact</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </Link>
 
             <button
@@ -178,98 +187,123 @@ export function SiteHeader() {
               aria-label="Open navigation directory"
               aria-expanded={drawerOpen}
               aria-controls="academic-directory-drawer"
-              className="inline-flex lg:hidden h-10 w-10 items-center justify-center border border-[#263F35]/20 text-[#14243A] hover:bg-[#EDE9E0] transition-colors cursor-pointer"
+              className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-lg border border-[#0B1120]/15 bg-white text-[#0B1120] hover:bg-[#E6EBF3] transition-colors cursor-pointer"
             >
               <Menu className="h-5 w-5" />
             </button>
           </div>
         </div>
+
+        <ScrollProgressBar />
       </header>
 
-      {/* Slide-out Directory Drawer (Desktop "More" + Mobile Full Menu) */}
-      {drawerOpen && (
-        <div
-          className="fixed inset-0 z-50 flex justify-end"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Portfolio Page Directory"
-          id="academic-directory-drawer"
-        >
+      {/* Slide-out Directory Drawer */}
+      <AnimatePresence>
+        {drawerOpen && (
           <div
-            className="fixed inset-0 bg-[#14243A]/45 backdrop-blur-[1px] transition-opacity"
-            onClick={() => setDrawerOpen(false)}
-          />
-          <aside className="relative z-10 flex h-full w-full max-w-md flex-col justify-between border-l border-[#263F35]/15 bg-[#F7F5F0] p-6 sm:p-8 overflow-y-auto">
-            <div>
-              <div className="flex items-center justify-between border-b border-[#263F35]/12 pb-5">
-                <div>
-                  <p className="text-[11px] font-medium tracking-[0.16em] uppercase text-[#68717C]">
-                    Academic Index
-                  </p>
-                  <p className="mt-1 font-serif text-xl font-semibold text-[#14243A]">
-                    {profileData.fullName}
-                  </p>
+            className="fixed inset-0 z-50 flex justify-end"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Portfolio Page Directory"
+            id="academic-directory-drawer"
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 bg-[#0B1120]/55 backdrop-blur-xs"
+              onClick={() => setDrawerOpen(false)}
+            />
+            <motion.aside
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              className="relative z-10 flex h-full w-full max-w-md flex-col justify-between border-l border-[#0B1120]/12 bg-[#F4F6FA] p-6 sm:p-8 overflow-y-auto shadow-2xl"
+            >
+              <div>
+                <div className="flex items-center justify-between border-b border-[#0B1120]/10 pb-5">
+                  <div>
+                    <p className="text-[11px] font-medium tracking-[0.16em] uppercase text-[#526071]">
+                      Portfolio Index
+                    </p>
+                    <p className="mt-1 font-serif text-xl font-semibold text-[#0B1120]">
+                      {profileData.fullName}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setDrawerOpen(false)}
+                    aria-label="Close navigation directory"
+                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#0B1120]/15 bg-white text-[#1E293B] hover:bg-[#E6EBF3] transition-colors cursor-pointer"
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setDrawerOpen(false)}
-                  aria-label="Close navigation directory"
-                  className="flex h-10 w-10 items-center justify-center border border-[#263F35]/20 text-[#25282D] hover:bg-[#EDE9E0] transition-colors cursor-pointer"
-                >
-                  <X className="h-5 w-5" />
-                </button>
+
+                <nav aria-label="Complete Portfolio Directory" className="mt-5 divide-y divide-[#0B1120]/8">
+                  {allDirectoryPages.map((page, idx) => {
+                    const active = location.pathname === page.to;
+                    return (
+                      <motion.div
+                        key={page.to}
+                        initial={{ opacity: 0, x: 12 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.22, delay: 0.04 + idx * 0.025 }}
+                      >
+                        <Link
+                          to={page.to}
+                          onClick={() => setDrawerOpen(false)}
+                          className={`group flex items-center justify-between py-3.5 transition-colors ${
+                            active ? 'text-[#1D4ED8]' : 'text-[#1E293B] hover:text-[#1D4ED8]'
+                          }`}
+                        >
+                          <div className="flex items-start gap-3.5 pr-4">
+                            <span className="mt-0.5 font-mono text-[11px] text-[#0369A1] tabular-nums">
+                              0{idx + 1}
+                            </span>
+                            <div>
+                              <span className="block font-serif text-base font-medium">
+                                {page.label}
+                              </span>
+                              <span className="block text-xs text-[#526071] mt-0.5">
+                                {page.summary}
+                              </span>
+                            </div>
+                          </div>
+                          <ChevronRight
+                            className={`h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1 ${
+                              active ? 'text-[#1D4ED8]' : 'text-[#526071]'
+                            }`}
+                          />
+                        </Link>
+                      </motion.div>
+                    );
+                  })}
+                </nav>
               </div>
 
-              <nav aria-label="Complete Portfolio Directory" className="mt-6 divide-y divide-[#263F35]/10">
-                {allDirectoryPages.map((page) => {
-                  const active = location.pathname === page.to;
-                  return (
-                    <Link
-                      key={page.to}
-                      to={page.to}
-                      onClick={() => setDrawerOpen(false)}
-                      className={`group flex items-center justify-between py-3.5 transition-colors ${
-                        active ? 'text-[#263F35]' : 'text-[#25282D] hover:text-[#263F35]'
-                      }`}
-                    >
-                      <div className="pr-4">
-                        <span className="block font-serif text-base font-medium">
-                          {page.label}
-                        </span>
-                        <span className="block text-xs text-[#68717C] mt-0.5">
-                          {page.summary}
-                        </span>
-                      </div>
-                      <ChevronRight
-                        className={`h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 ${
-                          active ? 'text-[#B69A65]' : 'text-[#68717C]'
-                        }`}
-                      />
-                    </Link>
-                  );
-                })}
-              </nav>
-            </div>
-
-            <div className="mt-8 border-t border-[#263F35]/12 pt-6">
-              <button
-                type="button"
-                onClick={() => {
-                  setDrawerOpen(false);
-                  openCvModal();
-                }}
-                className="flex w-full items-center justify-center gap-2 bg-[#263F35] px-5 py-3 text-sm font-medium text-[#F7F5F0] hover:bg-[#14243A] transition-colors cursor-pointer"
-              >
-                <FileText className="h-4 w-4" aria-hidden="true" />
-                <span>Preview &amp; Print CV</span>
-              </button>
-              <p className="mt-3 text-center text-xs text-[#68717C]">
-                {profileData.primaryInstitution} · Pune
-              </p>
-            </div>
-          </aside>
-        </div>
-      )}
+              <div className="mt-8 border-t border-[#0B1120]/10 pt-6">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDrawerOpen(false);
+                    openCvModal();
+                  }}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#1D4ED8] px-5 py-3 text-sm font-medium text-[#F8FAFC] hover:bg-[#0B1120] transition-colors cursor-pointer"
+                >
+                  <FileText className="h-4 w-4" aria-hidden="true" />
+                  <span>Preview &amp; Download CV</span>
+                </button>
+                <p className="mt-3 text-center text-xs text-[#526071]">
+                  {profileData.primaryInstitution} · Pune
+                </p>
+              </div>
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

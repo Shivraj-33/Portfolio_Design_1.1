@@ -1,5 +1,6 @@
 import { ReactNode, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { motion, useReducedMotion } from 'motion/react';
 import { SiteHeader } from './SiteHeader';
 import { SiteFooter } from './SiteFooter';
 
@@ -57,6 +58,7 @@ const routeMetadata: Record<string, { title: string; description: string }> = {
 
 export function MainLayout({ children }: MainLayoutProps) {
   const location = useLocation();
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -69,16 +71,27 @@ export function MainLayout({ children }: MainLayoutProps) {
   }, [location.pathname]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F7F5F0] text-[#25282D]">
+    <div className="flex min-h-screen flex-col bg-[#F4F6FA] text-[#1E293B]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[#263F35] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-[#F7F5F0]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#1D4ED8] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-[#F8FAFC]"
       >
         Skip to main content
       </a>
       <SiteHeader />
       <main id="main-content" className="flex-1">
-        {children}
+        {prefersReducedMotion ? (
+          children
+        ) : (
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0.35, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {children}
+          </motion.div>
+        )}
       </main>
       <SiteFooter />
     </div>

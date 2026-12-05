@@ -1,5 +1,6 @@
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { achievementsList } from '../data/achievements';
+import { TiltSurface } from './MotionPrimitives';
 
 interface AchievementGridProps {
   limit?: number;
@@ -7,34 +8,38 @@ interface AchievementGridProps {
 
 export function AchievementGrid({ limit }: AchievementGridProps) {
   const items = limit ? achievementsList.slice(0, limit) : achievementsList;
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
       {items.map((item, idx) => (
-        <motion.article
+        <motion.div
           key={item.id}
-          initial={{ opacity: 0, y: 12 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.4, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col justify-between border border-[#263F35]/12 bg-white p-6 sm:p-7"
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.42, delay: idx * 0.045, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div>
-            <p className="text-xs font-mono text-[#263F35] tabular-nums">
-              {item.category} <span aria-hidden="true">·</span> {item.year}
-            </p>
-            <h3 className="mt-2.5 font-serif text-xl font-semibold text-[#14243A] leading-snug">
-              {item.title}
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-[#68717C]">
-              {item.description}
-            </p>
-          </div>
+          <TiltSurface maxTilt={4.5} roundedClass="rounded-xl" className="h-full">
+            <article className="flex h-full flex-col justify-between rounded-xl border border-[#0B1120]/10 bg-white p-6 sm:p-7 transition-colors duration-200 hover:border-[#1D4ED8]/30">
+              <div>
+                <p className="text-xs font-mono text-[#1D4ED8] tabular-nums">
+                  {item.category} <span aria-hidden="true">·</span> {item.year}
+                </p>
+                <h3 className="mt-3 font-serif text-xl font-semibold text-[#0B1120] leading-snug">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#526071]">
+                  {item.description}
+                </p>
+              </div>
 
-          <p className="mt-6 border-t border-[#263F35]/10 pt-4 text-xs font-medium text-[#25282D]/80">
-            {item.institution}
-          </p>
-        </motion.article>
+              <p className="mt-6 border-t border-[#0B1120]/8 pt-4 text-xs font-medium text-[#1E293B]/80">
+                {item.institution}
+              </p>
+            </article>
+          </TiltSurface>
+        </motion.div>
       ))}
     </div>
   );
