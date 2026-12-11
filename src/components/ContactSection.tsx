@@ -110,7 +110,7 @@ export function ContactSection() {
               <dt className="text-xs uppercase tracking-wider text-[#526071]">
                 {profileData.contact.officialEmail.label}
               </dt>
-              <dd className="mt-1 font-mono text-xs text-[#1D4ED8]">
+              <dd className="mt-1 font-mono text-xs text-[#1D4ED8] break-all">
                 <a
                   href={profileData.contact.officialEmail.href}
                   className="hover:underline"
@@ -135,7 +135,7 @@ export function ContactSection() {
               <dt className="text-xs uppercase tracking-wider text-[#526071]">
                 Academic &amp; Professional Profiles
               </dt>
-              <dd className="mt-2 space-y-1.5 text-xs text-[#1D4ED8]">
+              <dd className="mt-2 space-y-1.5 text-xs text-[#1D4ED8] break-words">
                 <p>
                   <a
                     href={profileData.contact.linkedIn.href}
@@ -340,7 +340,7 @@ export function ContactSection() {
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#1D4ED8] px-6 py-3 text-sm font-medium text-[#F8FAFC] hover:bg-[#0B1120] disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#1D4ED8] px-6 py-3 text-sm font-medium text-[#F8FAFC] hover:bg-[#0B1120] disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   <span>{status === 'submitting' ? 'Submitting Inquiry...' : 'Submit Inquiry'}</span>

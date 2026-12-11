@@ -38,7 +38,7 @@ export function PortraitFrame({
         )}
       </div>
 
-      <figcaption className="mt-3 flex items-center justify-between gap-4 px-1 pb-1 text-xs text-[#526071]">
+      <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 pb-1 text-xs text-[#526071]">
         <span>{caption}</span>
         <span className="font-mono text-[11px] text-[#1D4ED8] shrink-0">
           {profileData.primaryInstitution.split('(')[0].trim()}

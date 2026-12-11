@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { motion, useReducedMotion } from 'motion/react';
 import { SiteHeader } from './SiteHeader';
 import { SiteFooter } from './SiteFooter';
+import { MobileScrollToTop } from './MotionPrimitives';
 
 interface MainLayoutProps {
   children: ReactNode;
@@ -71,7 +72,7 @@ export function MainLayout({ children }: MainLayoutProps) {
   }, [location.pathname]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F4F6FA] text-[#1E293B]">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#F4F6FA] text-[#1E293B]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#1D4ED8] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-[#F8FAFC]"
@@ -93,6 +94,7 @@ export function MainLayout({ children }: MainLayoutProps) {
           </motion.div>
         )}
       </main>
+      <MobileScrollToTop />
       <SiteFooter />
     </div>
   );

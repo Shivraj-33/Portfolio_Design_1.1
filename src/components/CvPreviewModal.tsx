@@ -139,10 +139,10 @@ export function CvModalProvider({ children }: { children: ReactNode }) {
               )}
 
               {/* CV Document Sheet */}
-              <div className="overflow-y-auto p-5 sm:p-8">
+              <div className="overflow-y-auto p-4 sm:p-8">
                 <article
                   id="cv-print-sheet"
-                  className="mx-auto max-w-3xl rounded-xl border border-[#0B1120]/10 bg-white p-7 sm:p-11 text-[#1E293B]"
+                  className="mx-auto max-w-3xl rounded-xl border border-[#0B1120]/10 bg-white p-5 sm:p-11 text-[#1E293B]"
                 >
                   <header className="border-b-2 border-[#1D4ED8] pb-5">
                     <p className="text-[11px] font-medium tracking-[0.16em] uppercase text-[#526071]">
@@ -154,7 +154,7 @@ export function CvModalProvider({ children }: { children: ReactNode }) {
                     <p className="mt-1.5 text-sm font-medium text-[#1D4ED8]">
                       {profileData.primaryDesignation} — {profileData.primaryInstitution}
                     </p>
-                    <p className="mt-1 text-xs text-[#526071]">
+                    <p className="mt-1 text-xs text-[#526071] break-words">
                       {profileData.institutionLocation} · {profileData.contact.officialEmail.value} ·{' '}
                       {profileData.contact.officePhone.value}
                     </p>

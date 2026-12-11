@@ -163,10 +163,10 @@ export function EventGallery({ showFilters = true }: EventGalleryProps) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.96, y: 8 }}
               transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-full max-w-4xl rounded-2xl border border-[#F8FAFC]/15 bg-[#F4F6FA] p-5 sm:p-7 shadow-2xl"
+              className="relative z-10 max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-[#F8FAFC]/15 bg-[#F4F6FA] p-5 sm:p-7 shadow-2xl"
             >
               <div className="mb-4 flex items-center justify-between gap-4">
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-mono text-[#1D4ED8]">
                     {activeItem.category} · {activeItem.location}
                   </p>
@@ -178,7 +178,7 @@ export function EventGallery({ showFilters = true }: EventGalleryProps) {
                   type="button"
                   onClick={() => setLightboxIndex(null)}
                   aria-label="Close lightbox"
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#0B1120]/15 bg-white text-[#0B1120] hover:bg-[#E6EBF3] cursor-pointer"
+                  className="flex h-11 w-11 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border border-[#0B1120]/15 bg-white text-[#0B1120] hover:bg-[#E6EBF3] cursor-pointer"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -205,7 +205,7 @@ export function EventGallery({ showFilters = true }: EventGalleryProps) {
                         )
                       }
                       aria-label="Previous plate"
-                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#0B1120]/20 bg-white text-[#0B1120] hover:bg-[#E6EBF3] cursor-pointer"
+                      className="flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-[#0B1120]/20 bg-white text-[#0B1120] hover:bg-[#E6EBF3] cursor-pointer"
                     >
                       <ChevronLeft className="h-4 w-4" />
                     </button>
@@ -217,7 +217,7 @@ export function EventGallery({ showFilters = true }: EventGalleryProps) {
                         )
                       }
                       aria-label="Next plate"
-                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#0B1120]/20 bg-white text-[#0B1120] hover:bg-[#E6EBF3] cursor-pointer"
+                      className="flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-[#0B1120]/20 bg-white text-[#0B1120] hover:bg-[#E6EBF3] cursor-pointer"
                     >
                       <ChevronRight className="h-4 w-4" />
                     </button>

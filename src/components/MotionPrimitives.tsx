@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import {
+  AnimatePresence,
   motion,
   useInView,
   useMotionTemplate,
@@ -9,6 +10,7 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react';
+import { ArrowUp } from 'lucide-react';
 
 export function ScrollProgressBar() {
   const prefersReducedMotion = useReducedMotion();
@@ -225,5 +227,45 @@ export function EditorialMarquee() {
         ))}
       </div>
     </div>
+  );
+}
+
+export function MobileScrollToTop() {
+  const prefersReducedMotion = useReducedMotion();
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setVisible(window.scrollY > 320);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
+  };
+
+  return (
+    <AnimatePresence>
+      {visible && (
+        <motion.button
+          type="button"
+          onClick={scrollToTop}
+          aria-label="Scroll to top"
+          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.92 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.92 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="fixed bottom-5 right-5 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-[#38BDF8]/40 bg-[#0B1120]/95 text-[#F8FAFC] shadow-[0_12px_28px_-8px_rgba(11,17,32,0.55)] backdrop-blur-sm transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 md:hidden cursor-pointer"
+        >
+          <ArrowUp className="h-4 w-4" aria-hidden="true" />
+        </motion.button>
+      )}
+    </AnimatePresence>
   );
 }

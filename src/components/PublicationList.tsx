@@ -148,12 +148,12 @@ export function PublicationList({ isPreview = false, limit = 4 }: PublicationLis
                 </p>
               </div>
 
-              <div className="lg:col-span-7">
+              <div className="min-w-0 lg:col-span-7">
                 <h3 className="font-serif text-xl font-semibold text-[#0B1120] transition-colors group-hover:text-[#1D4ED8]">
                   {pub.title}
                 </h3>
                 <p className="mt-1.5 text-sm text-[#1E293B]/85">{pub.authors}</p>
-                <p className="mt-1.5 text-xs text-[#526071] font-mono tabular-nums">
+                <p className="mt-1.5 text-xs text-[#526071] font-mono tabular-nums break-words">
                   {pub.venue} <span aria-hidden="true">·</span> {pub.identifierLabel}:{' '}
                   {pub.identifierValue}
                 </p>
@@ -205,10 +205,10 @@ export function PublicationList({ isPreview = false, limit = 4 }: PublicationLis
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.97, y: 8 }}
               transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-full max-w-2xl rounded-2xl border border-[#0B1120]/15 bg-[#F4F6FA] p-6 sm:p-9 shadow-2xl"
+              className="relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#0B1120]/15 bg-[#F4F6FA] p-5 sm:p-9 shadow-2xl"
             >
               <div className="flex items-start justify-between gap-4 border-b border-[#0B1120]/10 pb-5">
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#1D4ED8] tabular-nums">
                     {activePublication.category} · {activePublication.year}
                   </p>
@@ -223,7 +223,7 @@ export function PublicationList({ isPreview = false, limit = 4 }: PublicationLis
                   type="button"
                   onClick={() => setActivePublication(null)}
                   aria-label="Close publication details"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#0B1120]/15 bg-white text-[#1E293B] hover:bg-[#E6EBF3] transition-colors cursor-pointer"
+                  className="flex h-11 w-11 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border border-[#0B1120]/15 bg-white text-[#1E293B] hover:bg-[#E6EBF3] transition-colors cursor-pointer"
                 >
                   <X className="h-5 w-5" />
                 </button>

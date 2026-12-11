@@ -106,12 +106,12 @@ export function SiteHeader() {
           {/* Zone 1: Brand Wordmark */}
           <Link
             to="/"
-            className="group flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] rounded-md"
+            className="group flex min-w-0 items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] rounded-md"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1D4ED8] font-serif text-xs font-semibold tracking-wider text-[#F8FAFC] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:bg-[#0B1120]">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1D4ED8] font-serif text-xs font-semibold tracking-wider text-[#F8FAFC] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:bg-[#0B1120]">
               {profileData.monogram}
             </span>
-            <span className="font-serif text-base sm:text-lg font-semibold tracking-tight text-[#0B1120]">
+            <span className="max-w-[205px] sm:max-w-none truncate font-serif text-base sm:text-lg font-semibold tracking-tight text-[#0B1120]">
               {profileData.shortName}
             </span>
           </Link>
@@ -187,7 +187,7 @@ export function SiteHeader() {
               aria-label="Open navigation directory"
               aria-expanded={drawerOpen}
               aria-controls="academic-directory-drawer"
-              className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-lg border border-[#0B1120]/15 bg-white text-[#0B1120] hover:bg-[#E6EBF3] transition-colors cursor-pointer"
+              className="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-lg border border-[#0B1120]/15 bg-white text-[#0B1120] hover:bg-[#E6EBF3] transition-colors cursor-pointer"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -236,7 +236,7 @@ export function SiteHeader() {
                     type="button"
                     onClick={() => setDrawerOpen(false)}
                     aria-label="Close navigation directory"
-                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#0B1120]/15 bg-white text-[#1E293B] hover:bg-[#E6EBF3] transition-colors cursor-pointer"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#0B1120]/15 bg-white text-[#1E293B] hover:bg-[#E6EBF3] transition-colors cursor-pointer"
                   >
                     <X className="h-5 w-5" />
                   </button>
